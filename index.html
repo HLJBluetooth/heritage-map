@@ -1,13 +1,14 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="utf-8"> <!-- 设置字符编码为UTF-8，支持中文显示 -->
-    <title>文物点地图</title> <!-- 浏览器标签页显示的标题 -->
-    <meta http-equiv="X-UA-Compatible" content="IE=edge"> <!-- 兼容老版本IE模式，现代常用浏览器直接忽略 -->
-    <meta name="viewport" content="initial-scale=1.0, user-scalable=no, width=device-width"> <!-- 移动端适配：初始缩放1.0，禁止用户缩放，宽度等于设备宽度 -->
-    <link rel="stylesheet" href="https://a.amap.com/jsapi_demos/static/demo-center/css/demo-center.css"> <!-- 引入高德地图示例中心的样式文件，美化一些UI组件（如信息卡片） -->
+    <meta charset="utf-8">
+    <title>文物点地图</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="initial-scale=1.0, user-scalable=no, width=device-width">
+    <link rel="stylesheet" href="https://a.amap.com/jsapi_demos/static/demo-center/css/demo-center.css">
     <style>
-        /* 后面匹配id带#为id选择器，匹配属性要加.为类选择器*/
+        
+
         html, 
         body, 
         #container { 
@@ -16,9 +17,11 @@
             margin:0; 
             padding:0; 
         }
-        /* 让html、body和地图容器占满整个窗口，无内外边距 */
+        
 
-        /* 控制面板：绝对定位，位于左上角，白色背景，圆角阴影，字体设置为微软雅黑，层级高于地图 */
+
+        
+
         #control-panel {
             position: absolute;
             top: 20px;
@@ -30,7 +33,8 @@
             z-index: 1000;
             font-family: "Microsoft YaHei", sans-serif;
         }
-        /* 控制面板：绝对定位，位于左上角，白色背景，圆角阴影，字体设置为微软雅黑，层级高于地图 */
+        
+
         #control-panel button {
             margin: 0 5px;
             padding: 6px 12px;
@@ -41,19 +45,23 @@
             cursor: pointer;
             font-size: 14px;
         }
-        /* 控制面板内按钮样式：蓝色背景，白色文字，圆角，手型光标 */
+        
 
-        /* 按钮悬停时背景加深 */
+
+        
+
         #control-panel button:hover {
             background: #0c7fd3;
         }
-        /* 按钮激活状态（当前模式）背景变为橙色 */
+        
+
         #control-panel button.active {
             background: #f90;
             color: white;
         }
 
-        /* 新增点悬浮按钮 */
+        
+
         #btn-add-point {
             position: absolute;
             bottom: 80px;
@@ -73,7 +81,8 @@
             justify-content: center;
         }
 
-        /* 模态框背景遮罩 */
+        
+
         .modal {
             display: none;
             position: fixed;
@@ -87,7 +96,8 @@
             justify-content: center;
         }
 
-        /* 模态框内容 */
+        
+
         .modal-content {
             background: white;
             width: 280px;
@@ -109,6 +119,9 @@
             border: 1px solid #ccc;
             border-radius: 4px;
             box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+            font-size: 10px;
+            resize: vertical;
         }
 
         .modal-content button {
@@ -140,7 +153,8 @@
         }
 
 
-        /* 信息卡片：位于右下角，显示当前模式 */
+        
+
         .info-card {
             position: absolute;
             bottom: 20px;
@@ -152,9 +166,11 @@
             font-size: 13px;
             z-index: 1000;
         }
-        /* 针对屏幕宽度小于 768px 的设备（手机） */
+        
+
         @media (max-width: 768px) {
-            /* 控制面板：改为背景半透明，按钮自动换行 */
+            
+
             #control-panel {
                 position: absolute;
                 top: 10px;
@@ -204,7 +220,8 @@
                 justify-content: center;
             }
 
-            /* 右上角信息卡片（显示级别和中心点） */
+            
+
             .info {
                 top: auto;
                 bottom: 30px;
@@ -228,7 +245,8 @@
                 margin: 2px 0;
             }
 
-            /* 右下角当前模式卡片 */
+            
+
             .info-card {
                 bottom: 10px;
                 right: 10px;
@@ -244,9 +262,9 @@
 </head>
 
 <body>
-    <!-- 地图容器，高德地图将在此元素内渲染 -->
+   
     <div id="container"></div>
-    <!-- 控制面板，包含五个模式切换按钮 -->
+   
     <div id="control-panel">
         <span style="font-weight:bold; margin-right:10px;">显示模式：</span>
         <button id="btn-route">路径规划</button>
@@ -256,19 +274,19 @@
         <button id="btn-cluster">点聚合</button>
         <button id="btn-all">全部</button>
     </div>
-    <!-- 右下角信息卡片，用于显示当前模式，由JS动态更新 -->  
+   
     <div class="info-card" id="info-card">
         当前模式：显示遗址点
     </div>
-    <!-- 另一个信息卡片，显示地图当前级别和中心点坐标，id来自引入demo-center.css -->
+   
     <div class="info">
         <h4>获取地图级别与中心点坐标</h4>
         <p>当前级别：<span id="map-zoom"></span></p>
         <p>当前中心点：<span id="map-center"></span></p>
     </div>
-    <!-- 悬浮按钮 -->
+   
     <button id="btn-add-point">+</button>
-    <!-- 模态框 -->
+   
     <div id="add-point-modal" class="modal">
         <div class="modal-content">
             <h3>新增遗址点</h3>
@@ -283,29 +301,29 @@
         </div>
     </div>
     <script type="text/javascript">window._AMapSecurityConfig = {securityJsCode: '5047a74f5d33658af7e675ef52d67090'};</script>
-    <!-- 引入高德地图JS API v2.0，并传入申请到的key -->
+   
     <script src="https://webapi.amap.com/maps?v=2.0&key=42603e99afb421ee601302e6c136f810"></script>
-    <!-- 引入高德示例中心的辅助工具JS，可能用于一些demo功能 -->
+   
     <script src="https://a.amap.com/jsapi_demos/static/demo-center/js/demoutils.js"></script>
-    <!-- 引入高德UI组件库，用于一些UI交互（如控件） -->
+   
     <script src="https://webapi.amap.com/ui/1.1/main.js"></script>
     <script src="https://static.cloudbase.net/cloudbase-js-sdk/latest/cloudbase.full.js"></script>
     <script>
-        // 更新右下角信息卡片显示当前模式,function在一上来解析时就会找到所有的function而非按顺序从上到下执行
+       
         function setInfo(text) {
             document.querySelector("#info-card").innerText = '当前模式：显示' + text;
         }
-        // 创建地图实例，绑定到id为container的元素上
-        var map = new AMap.Map('container', {
+       
+        const map = new AMap.Map('container', {
             zoom: 12.5,
             center: [119.519746, 41.321671]
         });
 
         window.app = cloudbase.init({
-            env: 'heritage-map-3g8lnova067637e9'   // 替换为你的环境ID
+            env: 'heritage-map-3g8lnova067637e9'  
         });
 
-        // 匿名登录（获取临时身份，以便“修改本人数据”生效）
+       
         const auth = window.app.auth();
         window.db = window.app.database();
         auth.anonymousAuthProvider().signIn()
@@ -314,54 +332,54 @@
                 console.log("匿名登录成功");
 
                 loadUserPoints(window.db);
-                // 登录成功后再加载自定义点数据
-                // loadUserPoints();
+               
+               
             })
             .catch(err => {
                 console.error("匿名登录失败:", err);
             });
 
-        // 获取数据库引用
+       
 
 
-        // 获取并显示当前地图级别和中心点
+       
         function logMapinfo(){
-            var zoom = map.getZoom(); //获取当前地图级别
-            var center = map.getCenter(); //获取当前地图中心位置
-            // 判断是否为移动端（屏幕宽度小于768px）
-            var isMobile = window.innerWidth < 768;
-            var decimals = isMobile ? 4 : 6;
+            let zoom = map.getZoom();
+            let center = map.getCenter();
+           
+            let isMobile = window.innerWidth < 768;
+            let decimals = isMobile ? 4 : 6;
             
-            var lngFixed = center.getLng().toFixed(decimals);
-            var latFixed = center.getLat().toFixed(decimals);
+            let lngFixed = center.getLng().toFixed(decimals);
+            let latFixed = center.getLat().toFixed(decimals);
             
             document.querySelector("#map-zoom").innerText = zoom;
             document.querySelector("#map-center").innerText = lngFixed + ',' + latFixed;
         }
-        // 监听地图移动结束和缩放结束事件，更新显示的级别和中心点
+       
         map.on('moveend', logMapinfo);
         map.on('zoomend', logMapinfo); 
                
-        // 全局变量声明（用于跨函数共享数据）
-        var currentInfoWindow = null;
-        var markers = [];
-        var customMarkers = [];
-        var polygons = [];
-        var heatmap = null;
-        var routeMode = false;
-        var startPoint = null;         // 起点坐标 { lng, lat }
-        var endPoint = null;           // 终点坐标 { lng, lat }
-        var driving = null;            // 驾车规划实例
-        var routeMarkers = [];
+       
+        let currentInfoWindow = null; 
+        let markers = [];             
+        let customMarkers = [];       
+        let polygons = [];            
+        let heatmap = null;           
+        let routeMode = false;        
+        let startPoint = null;        
+        let endPoint = null;          
+        let driving = null;           
+        let routeMarkers = [];        
 
         
-        // 设置激活按钮样式（高亮当前模式对应的按钮）
+       
         function setActiveButton(mode) {
-            // 移除所有按钮的active类 
+           
             document.querySelectorAll('#control-panel button').forEach(btn => {          
                 btn.classList.remove('active');
             });
-            // 根据传入模式给对应按钮添加active类
+           
             if (mode === 'points') document.getElementById('btn-points').classList.add('active');
             else if (mode === 'heatmap') document.getElementById('btn-heatmap').classList.add('active');
             else if (mode === 'polygons') document.getElementById('btn-polygons').classList.add('active');
@@ -370,8 +388,8 @@
             else if (mode === 'all') document.getElementById('btn-all').classList.add('active');
         }
 
-        // 获取 DOM 元素
-        const addBtn = document.getElementById('btn-add-point');
+       
+        const addBtn = document.getElementById('btn-add-point');                 
         const modal = document.getElementById('add-point-modal');
         const closeBtn = document.getElementById('close-modal-btn');
         const saveBtn = document.getElementById('save-point-btn');
@@ -382,14 +400,14 @@
         const pointHeight = document.getElementById('point-height');
         const locationStatus = document.getElementById('location-status');
 
-        let currentLocation = null;   // 存储当前获取的经纬度（WGS84）
-        let statusText = null;
-        // 显示模态框
+        let currentLocation = null;  
+        let statusText = null;       
+       
         addBtn.onclick = () => {
             modal.style.display = 'flex';
         };
 
-        // 关闭模态框并清空表单
+       
         closeBtn.onclick = () => {
             modal.style.display = 'none';
             pointName.value = '';
@@ -401,7 +419,7 @@
 
         };
 
-        // 获取当前位置（浏览器定位）
+       
         getLocationBtn.onclick = () => {
             if (!navigator.geolocation) {
                 alert('浏览器不支持地理定位');
@@ -417,7 +435,7 @@
                     
                     let statusText = `坐标：${lng.toFixed(6)}, ${lat.toFixed(6)}`;
                     if (alt !== null && !isNaN(alt)){
-                        // 如果海拔有效，自动填入高程输入框
+                       
                         pointHeight.value = alt.toFixed(1);
                         statusText += `，海拔：${alt.toFixed(1)}米`;                     
                     } else {
@@ -431,14 +449,14 @@
                     alert('获取位置失败：' + error.message);
                 },
                 {
-                    enableHighAccuracy: true,  // 启用高精度（使用GPS）
-                    timeout: 10000,            // 超时时间10秒
-                    maximumAge: 0              // 不使用缓存位置
+                    enableHighAccuracy: true, 
+                    timeout: 10000,           
+                    maximumAge: 0             
                 }
             );
         };
 
-        // 保存点到云开发
+       
         saveBtn.onclick = async () => {
             const name = pointName.value.trim();
             if (!name) {
@@ -462,9 +480,9 @@
             try {
                 await db.collection('sites').add(data);
                 alert('保存成功！');
-                // 关闭模态框并刷新地图上的点
-                closeBtn.onclick();  // 复用关闭逻辑
-                await loadUserPoints(db);   // 重新加载自定义点
+               
+                closeBtn.onclick(); 
+                await loadUserPoints(db);  
             } catch (err) {
                 console.error('保存失败', err);
                 alert('保存失败：' + err.message);
@@ -477,7 +495,7 @@
                 return;
             }
             try {
-                // 先查询（可选，用于确认）
+               
                 const queryRes = await window.db.collection('sites').doc(id).get();
                 if (!queryRes.data || queryRes.data.length === 0) {
                     alert('记录不存在或已被删除');
@@ -488,7 +506,7 @@
                 console.log('删除结果:', result);
                 
                 if (result && result.deleted === 1) {
-                    // 删除成功，从地图和数组中移除
+                   
                     if (marker && typeof marker.setMap === 'function') marker.setMap(null);
                     const idxCus = customMarkers.indexOf(marker);
                     if (idxCus !== -1) customMarkers.splice(idxCus, 1);
@@ -496,7 +514,7 @@
                     if (idxAll !== -1) markers.splice(idxAll, 1);
                     alert('删除成功');
                 } else if (result && result.deleted === 0) {
-                    // 删除失败：权限不足或文档已被删除
+                   
                     alert('删除失败：您可能没有权限删除此记录，或记录已不存在');
                 } else {
                     alert('删除失败：未知错误');
@@ -508,7 +526,7 @@
         }
 
 
-        // WGS84 转 GCJ02 火星坐标系（高德地图使用）        
+       
         function wgs84_to_gcj02(lng, lat) {
             const a = 6378245.0;
             const ee = 0.00669342162296594323;
@@ -530,7 +548,7 @@
                 return ret;
             }
 
-            // 判断是否在中国境外，境外不偏移
+           
             if (lng < 72.004 || lng > 137.8347 || lat < 0.8293 || lat > 55.8271) {
                 return [lng, lat];
             }
@@ -548,13 +566,13 @@
             return [mgLng, mgLat];
         }
 
-        // 从云开发加载所有自定义点并显示在地图上
+       
         async function loadUserPoints(db) {
-            // 1. 清除已有的自定义点标记（从地图移除并清空数组）
+           
             customMarkers.forEach(marker => marker.setMap(null));
             customMarkers = [];
 
-            // 2. 从总标记数组中移除所有自定义点（避免重复）
+           
             markers = markers.filter(m => !m.isCustom);
 
             try {
@@ -563,12 +581,12 @@
                 console.log('加载自定义点数量：', points.length);
 
                 points.forEach(point => {
-                    // 坐标转换（WGS84 → GCJ02）
+                   
                     const gcj = wgs84_to_gcj02(point.location.longitude, point.location.latitude);
                     const lng = gcj[0];
                     const lat = gcj[1];
 
-                    // 创建点标记
+                   
                     const marker = new AMap.Marker({
                         position: [lng, lat],
                         title: point.name,
@@ -576,25 +594,25 @@
                         offset: new AMap.Pixel(-10, -34)
                     });
 
-                    // 存储完整数据，包括 _id 用于删除
+                   
                     marker.data = {
-                        _id: point._id,                     // 云开发文档ID
+                        _id: point._id,                    
                         h_name: point.name,
                         height: point.height || '',
                         type: point.type || '',
                         desc: point.description || '',
-                        isCustom: true                      // 标记为自定义点
+                        isCustom: true                     
                     };
-                    marker.isCustom = true;                 // 也可直接挂载，便于筛选
+                    marker.isCustom = true;                
 
-                    // 绑定点击事件（包含删除按钮）
+                   
                     marker.on('click', function(e) {
                         const d = e.target.data;
                         let content = `<div style="padding:8px;"><h4>${d.h_name}</h4>`;
                         if (d.type) content += `<p>类型：${d.type}</p>`;
                         if (d.desc) content += `<p>描述：${d.desc}</p>`;
                         if (d.height) content += `<p>高程：${d.height}米</p>`;
-                        // 只有自定义点显示删除按钮
+                       
                         if (d.isCustom) {
                             content += `<button id="delete-point-btn" data-id="${d._id}" style="margin-top:8px; background:#ff4444; color:white; border:none; padding:4px 8px; border-radius:4px; cursor:pointer;">删除此点</button>`;
                         }
@@ -606,14 +624,14 @@
                         });
                         infoWindow.open(map, e.target.getPosition());
 
-                        // 动态绑定删除按钮事件（按钮在信息窗口打开后才存在）
+                       
                         setTimeout(() => {
                             const delBtn = document.getElementById('delete-point-btn');
                             if (delBtn) {
                                 delBtn.onclick = async (event) => {
                                     event.stopPropagation();
                                     const id = delBtn.getAttribute('data-id');
-                                    console.log('尝试删除 ID:', id);   // 打印 ID
+                                    console.log('尝试删除 ID:', id);  
                                     if (confirm('确定要删除该遗址点吗？')) {
                                         await deletePointById(id, marker);
                                         infoWindow.close();
@@ -623,10 +641,10 @@
                         }, 50);
                     });
 
-                    // 添加到地图
+                   
                     marker.setMap(map);
 
-                    // 存入自定义数组和总数组
+                   
                     customMarkers.push(marker);
                     markers.push(marker);
                 });
@@ -635,21 +653,21 @@
             }
         }
 
-        // 使用fetch API异步加载同目录下的data.json文件
+       
         fetch('data.json')
             .then(response => response.json())
             .then(data => {
-                // 将点数据转换为聚合插件所需的格式：每个对象必须包含lnglat字段（经纬度数组）
+               
                 window.clusterPoints = data.points.map(item => ({
-                    lnglat: [item.lng, item.lat],   // 必须字段，经纬度数组
-                    name: item.name,                 // 可选，供后续自定义使用
+                    lnglat: [item.lng, item.lat],  
+                    name: item.name,                
                     h_name: item.h_name,
                     height: item.height
                 }));
-                // 绘制面
+               
                 data.polygons.forEach(poly => {
                     try {
-                        var polygon = new AMap.Polygon({
+                        let polygon = new AMap.Polygon({
                             path: poly.path,
                             fillColor: poly.color,
                             fillOpacity: 0.4,
@@ -660,7 +678,7 @@
                         if(currentInfoWindow){
                             currentInfoWindow.close();
                         }                       
-                        // 绑定点击事件，点击时弹出信息窗口显示该面类型
+                       
                         polygon.on('click', function(e) {
                             currentInfoWindow = AMap.InfoWindow({
                                 content: '<div>' + poly.category + '</div>',
@@ -674,25 +692,25 @@
                     }
                 });
                 polygons.forEach(p => p.hide());
-                // 绘制点
+               
                 data.points.forEach(item => {
                     try {
-                        //创建点标记
-                        var marker = new AMap.Marker({
+                       
+                        let marker = new AMap.Marker({
                             position: [item.lng, item.lat],
                             title: item.name,
                             icon: 'https://webapi.amap.com/theme/v1.3/markers/n/mark_b.png',
                             offset: new AMap.Pixel(-10, -34),
                         });
                         marker.data = item;
-                        // 绑定点击事件，点击时弹出信息窗口显示该面类型
+                       
                         marker.on('click', function(e) {
                             if (routeMode){
                                 selectPoint(e.target.getPosition());
                                 return;
                             }
-                            var d = e.target.data;
-                            var content = '<div style="padding:8px;">' +
+                            let d = e.target.data;
+                            let content = '<div style="padding:8px;">' +
                                           '<h4>' + d.h_name + '</h4>' +
                                           '<p>高程：' + d.height + '</p>' +
                                           '</div>';
@@ -712,13 +730,13 @@
                 });
 
                 AMap.plugin(['AMap.MarkerCluster'], function() {
-                    // 创建聚合管理器，参数：地图实例，点数据（初始为空），配置对象
+                   
                     window.cluster = new AMap.MarkerCluster(map, [], {
-                        gridSize: 80,       // 聚合网格大小（像素）
-                        minClusterSize: 2,  // 最少点数达到此值才聚合
-                        // 自定义聚合点样式（当多个点聚合时显示）
+                        gridSize: 80,      
+                        minClusterSize: 2, 
+                       
                         renderClusterMarker: function(context) {
-                            var div = document.createElement('div');
+                            let div = document.createElement('div');
                             div.style.backgroundColor = 'red';
                             div.style.color = 'white';
                             div.style.width = '30px';
@@ -729,23 +747,23 @@
                             div.style.justifyContent = 'center';
                             div.style.border = '2px solid white';
                             div.style.boxShadow = '0 2px 6px rgba(0,0,0,0.3)';
-                            div.innerText = context.count;      // 显示该聚合点的点数
+                            div.innerText = context.count;     
                             context.marker.setContent(div);
-                            // 设置偏移量使圆心对准坐标点
+                           
                             context.marker.setOffset(new AMap.Pixel(-15, -15));
                         },
-                        // 自定义非聚合点样式（可选，如果不设置会用默认蓝色图标）
+                       
                         renderMarker: function(context) {
-                            // 这里可以自定义单个点的样式
-                            var marker = context.marker;
-                            // 从 context.data 获取该点的原始数据（就是你传入的 clusterPoints 中的对应对象）
-                            var data = context.data[0];
-                            // 使用自定义图标或默认
+                           
+                            let marker = context.marker;
+                           
+                            let data = context.data[0];
+                           
                             marker.setIcon('https://webapi.amap.com/theme/v1.3/markers/n/mark_b.png');
                             marker.setOffset(new AMap.Pixel(-10, -34));
-                            // 绑定点击事件，显示信息窗口
+                           
                             marker.on('click', function(e) {
-                                var content = '<div style="padding:8px;">' +
+                                let content = '<div style="padding:8px;">' +
                                             '<h4>' + data.h_name + '</h4>' +
                                             '<p>高程：' + data.height + '</p>' +
                                             '</div>';
@@ -756,56 +774,56 @@
                             });
                         }
                     });
-                    // 默认隐藏，由按钮控制
+                   
 
                     console.log('✅ 点聚合创建成功', window.cluster);
                 });
 
 
 
-                // 3. 初始化热力图（需要加载插件）              
+               
                 AMap.plugin(['AMap.HeatMap'], function() {
                     heatmap = new AMap.HeatMap(map, {
-                        radius: 100,          // 热力半径，默认30
-                        opacity: [0.2, 0.8],  // 透明度范围
+                        radius: 100,         
+                        opacity: [0.2, 0.8], 
                         gradient: {
-                            0.2: 'blue',           // 低热度显示为蓝色
-                            0.4: 'cyan',           // 
-                            0.6: 'lime',           // 
-                            0.8: 'yellow',         // 
-                            1.0: 'red'             // 高热度显示为红色
+                            0.2: 'blue',          
+                            0.4: 'cyan',          
+                            0.6: 'lime',          
+                            0.8: 'yellow',        
+                            1.0: 'red'            
                         }
 
                     });
                     
-                    // 准备热力图数据
-                    var heatmapData = data.points.map(p => ({
+                   
+                    let heatmapData = data.points.map(p => ({
                         lng: p.lng,
                         lat: p.lat,
-                        count: p.count || 1  // 使用权重，默认1
+                        count: p.count || 1 
                     }));
-                    // 设置热力图数据及最大权重（用于颜色映射）
+                   
                     heatmap.setDataSet({
                         data: heatmapData,
-                        max: 5  // 最大权重（可自动计算）
+                        max: 5 
                     });
                     
-                    heatmap.hide(); // 初始隐藏
+                    heatmap.hide();
                     console.log('热力图初始化完成');
                 });
 
             
                 
-                // 自适应视野（考虑所有点和面顶点）
-                // 收集所有坐标点
-                var allLngLats = [];
+               
+               
+                let allLngLats = [];
 
-                // 添加点的坐标
+               
                 data.points.forEach(p => {
                     allLngLats.push([p.lng, p.lat]);
                 });
 
-                // 添加面的所有顶点坐标
+               
                 data.polygons.forEach(poly => {
                     poly.path.forEach(ring => {
                         ring.forEach(coord => {
@@ -814,20 +832,20 @@
                     });
                 });
 
-                // 计算最小和最大经纬度
-                var minLng = Math.min(...allLngLats.map(p => p[0]));
-                var maxLng = Math.max(...allLngLats.map(p => p[0]));
-                var minLat = Math.min(...allLngLats.map(p => p[1]));
-                var maxLat = Math.max(...allLngLats.map(p => p[1]));
+               
+                let minLng = Math.min(...allLngLats.map(p => p[0]));
+                let maxLng = Math.max(...allLngLats.map(p => p[0]));
+                let minLat = Math.min(...allLngLats.map(p => p[1]));
+                let maxLat = Math.max(...allLngLats.map(p => p[1]));
 
-                // 创建西南角和东北角
-                var southWest = new AMap.LngLat(minLng, minLat);
-                var northEast = new AMap.LngLat(maxLng, maxLat);
+               
+                let southWest = new AMap.LngLat(minLng, minLat);
+                let northEast = new AMap.LngLat(maxLng, maxLat);
 
-                // 创建 bounds 并设置地图视野
-                var bounds = new AMap.Bounds(southWest, northEast);
+               
+                let bounds = new AMap.Bounds(southWest, northEast);
                 map.setBounds(bounds);
-                // 将所有点标记添加到地图上（点模式初始激活）
+               
                 markers.forEach(m => m.setMap(map));
             })
             .catch(err => console.error('加载数据失败：', err)); 
@@ -840,7 +858,7 @@
         });
         
         function clearRouteTemp() {
-            // 清除临时标记
+           
             routeMarkers.forEach(m => m.setMap(null));
             routeMarkers = [];
             startPoint = null;
@@ -848,8 +866,8 @@
         }
 
         function addTempMarker(lnglat, title) {
-            var icon = title === '起点' ? 'https://webapi.amap.com/theme/v1.3/markers/n/start.png' : 'https://webapi.amap.com/theme/v1.3/markers/n/end.png'; //三元条件运算符判断title是否是'起点',是返回第一个不是则是第二个
-            var marker = new AMap.Marker({
+            let icon = title === '起点' ? 'https://webapi.amap.com/theme/v1.3/markers/n/start.png' : 'https://webapi.amap.com/theme/v1.3/markers/n/end.png';
+            let marker = new AMap.Marker({
                 position: lnglat,
                 title: title,
                 icon: icon,
@@ -882,7 +900,7 @@
                     offset: new AMap.Pixel(0, -30)
                 });
                 currentInfoWindow.open(map, endPoint);
-                planRoute(); // 两个点都有了，开始规划
+                planRoute();
             } else {
                 alert('已有路线，请先清除或重新进入路径规划模式');
             }
@@ -896,9 +914,9 @@
             }
             driving.search(startPoint, endPoint, function(status, result) {
                 if (status === 'complete') {
-                    var route = result.routes[0];
-                    var distance = (route.distance / 1000).toFixed(2) + '公里';
-                    var time = (route.time / 60).toFixed(0) + '分钟';
+                    let route = result.routes[0];
+                    let distance = (route.distance / 1000).toFixed(2) + '公里';
+                    let time = (route.time / 60).toFixed(0) + '分钟';
                     if(currentInfoWindow){
                         currentInfoWindow.close();
                     }           
@@ -911,89 +929,94 @@
                     alert('路线规划失败：' + result);
                 }
             });
-            // 规划完成后自动清除临时标记并退出模式
+           
             routeMode = false;
         }
 
         map.on('click', function(e) {
-            // 如果处于路径规划模式，且点击的不是点标记（因为点标记事件已处理），则调用选点
+           
             if (routeMode) {
-                // 注意：e.target 可能是 null 或覆盖物对象，我们需要排除 marker
+               
                 if (!e.target || !(e.target instanceof AMap.Marker)) {
                     selectPoint(e.lnglat);
                 }
             }
         });
         
-        //遗址点模式
+       
         document.getElementById('btn-points').onclick = function() {
-            setActiveButton('points'); //更新按钮高亮
-            setInfo('遗址点');         //更新信息卡片
+            setActiveButton('points');
+            setInfo('遗址点');        
+            routeMode = false;
             clearRouteTemp();
             if (currentInfoWindow) currentInfoWindow.close();
-            // 隐藏热力图和面，显示点
-            if (heatmap) heatmap.hide();                    //隐藏热力图
-            if (window.cluster) window.cluster.setData([]);  // ✅ 隐藏聚合
-            polygons.forEach(p => p.hide());               //隐藏面
-            markers.forEach(m => m.show());               // 显示所有点标记（注意show只是显示，之前已通过setMap添加过）
+           
+            if (heatmap) heatmap.hide();                   
+            if (window.cluster) window.cluster.setData([]); 
+            polygons.forEach(p => p.hide());              
+            markers.forEach(m => m.show());              
             if (driving) driving.clear();           
         };
 
-        //热力图模式
+       
         document.getElementById('btn-heatmap').onclick = function() {
             setActiveButton('heatmap');
             setInfo('热力图');
+            routeMode = false;
             clearRouteTemp();
             if (currentInfoWindow) currentInfoWindow.close();
-            // 隐藏点和面，显示热力图
-            if (window.cluster) window.cluster.setData([]);  //隐藏聚合
-            markers.forEach(m => m.hide());     //隐藏点
-            polygons.forEach(p => p.hide());    //隐藏面
-            if (heatmap) heatmap.show();        //显示热力图
+           
+            if (window.cluster) window.cluster.setData([]); 
+            markers.forEach(m => m.hide());    
+            polygons.forEach(p => p.hide());   
+            if (heatmap) heatmap.show();       
             if (driving) driving.clear();
         };
         
-        //保护区模式
+       
         document.getElementById('btn-polygons').onclick = function() {
             setActiveButton('polygons');
             setInfo('保护区面');
+            routeMode = false;
             clearRouteTemp();
             if (currentInfoWindow) currentInfoWindow.close();
-            // 隐藏点和热力图，显示面
-            if (window.cluster) window.cluster.setData([]);  //隐藏聚合
-            markers.forEach(m => m.hide());                 //隐藏点
-            polygons.forEach(p => p.show());                //显示面
-            if (heatmap) heatmap.hide();                    //隐藏热力图
+           
+            if (window.cluster) window.cluster.setData([]); 
+            markers.forEach(m => m.hide());                
+            polygons.forEach(p => p.show());               
+            if (heatmap) heatmap.hide();                   
             if (driving) driving.clear();
         };
 
-        //点聚合模式
+       
         document.getElementById('btn-cluster').onclick = function() {
             setActiveButton('cluster');
             setInfo('点聚合');
+            routeMode = false;
             clearRouteTemp();
             if (currentInfoWindow) currentInfoWindow.close();
-            if (heatmap) heatmap.hide();               //隐藏热力图  
-            polygons.forEach(p => p.hide());           //隐藏面
-            markers.forEach(m => m.hide());            //隐藏原始点
+            if (heatmap) heatmap.hide();              
+            polygons.forEach(p => p.hide());          
+            markers.forEach(m => m.hide());           
             if (window.cluster && window.clusterPoints) {
-                window.cluster.setData(window.clusterPoints);   // 喂数据
+                window.cluster.setData(window.clusterPoints);  
             } else {
                 alert('聚合数据未准备好');
             }
             if (driving) driving.clear();
         };
 
-        //全部显示（点和面，隐藏热力图及点聚合）
+       
         document.getElementById('btn-all').onclick = function() {
             setActiveButton('all');
             setInfo('全部');
+            routeMode = false;
             clearRouteTemp();
             if (currentInfoWindow) currentInfoWindow.close();
-            if (window.cluster) window.cluster.setData([]);  //隐藏聚合
-            markers.forEach(m => m.show());                  //显示点
-            polygons.forEach(p => p.show());                 //显示面
-            if (heatmap) heatmap.hide();                     //隐藏热力图
+            if (window.cluster) window.cluster.setData([]); 
+            markers.forEach(m => m.show());                 
+            polygons.forEach(p => p.show());                
+            if (heatmap) heatmap.hide();                    
             if (driving) driving.clear();      
         };
 
@@ -1001,19 +1024,19 @@
             setActiveButton('route');
             setInfo('路径规划');
             if (currentInfoWindow) currentInfoWindow.close();
-            // 隐藏热力图、面、聚合等（但保留遗址点）
+           
             if (heatmap) heatmap.hide();
             if (window.cluster) window.cluster.setData([]);
             polygons.forEach(p => p.hide());
             markers.forEach(m => m.show());
-            // markers 保持显示，不隐藏
+           
 
-            // 清除已有路线
+           
             if (driving) driving.clear();
             clearRouteTemp(); 
-            // 激活路径规划模式
+           
             routeMode = true;
-            // 可选：重置起点终点
+           
             startPoint = null;
             endPoint = null;
         };
