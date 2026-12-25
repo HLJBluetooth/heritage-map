@@ -323,18 +323,19 @@
         window.app = cloudbase.init({
             env: 'breezy-halibut-d6gdi7n9z7c62f94e'  
         });
-        const elevSW = wgs84_to_gcj02(119.3052031,41.2252864);
-        const elevNE = wgs84_to_gcj02(119.6550109, 41.4141538);
-        elevationLayer = new AMap.ImageLayer({
+
+        let elevationLayer = new AMap.ImageLayer({
             url: 'elevation.jpg',          
-            bounds: new AMap.Bounds(elevSW, elevNE),
+            bounds: new AMap.Bounds(
+                wgs84_to_gcj02(119.3052031,41.2252864),
+                wgs84_to_gcj02(119.6550109, 41.4141538)
+            ),
             zooms: [10, 18],
             opacity: 0.75,
             zIndex: 120
         });
         elevationLayer.hide();             
         map.add(elevationLayer);
-
 
 
 
@@ -386,7 +387,6 @@
         let endPoint = null;          
         let driving = null;           
         let routeMarkers = [];        
-        let elevationLayer = null;
 
         
        
