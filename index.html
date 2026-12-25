@@ -272,6 +272,7 @@
         <button id="btn-heatmap">热力图</button>
         <button id="btn-polygons">保护区面</button>
         <button id="btn-cluster">点聚合</button>
+        <button id="btn-elevation">高程分析</button>
         <button id="btn-all">全部</button>
     </div>
    
@@ -320,10 +321,24 @@
         });
 
         window.app = cloudbase.init({
-            env: 'heritage-map-3g8lnova067637e9'  
+            env: 'breezy-halibut-d6gdi7n9z7c62f94e'  
         });
+        const elevSW = wgs84_to_gcj02(119.3052031,41.2252864);
+        const elevNE = wgs84_to_gcj02(119.6550109, 41.4141538);
+        elevationLayer = new AMap.ImageLayer({
+            url: 'elevation.jpg',          
+            bounds: new AMap.Bounds(elevSW, elevNE),
+            zooms: [10, 18],
+            opacity: 0.75,
+            zIndex: 120
+        });
+        elevationLayer.hide();             
+        map.add(elevationLayer);
 
-       
+
+
+
+
         const auth = window.app.auth();
         window.db = window.app.database();
         auth.anonymousAuthProvider().signIn()
@@ -371,11 +386,12 @@
         let endPoint = null;          
         let driving = null;           
         let routeMarkers = [];        
+        let elevationLayer = null;
 
         
        
         function setActiveButton(mode) {
-           
+            if (elevationLayer) elevationLayer.hide();
             document.querySelectorAll('#control-panel button').forEach(btn => {          
                 btn.classList.remove('active');
             });
@@ -386,6 +402,7 @@
             else if (mode === 'cluster') document.getElementById('btn-cluster').classList.add('active');
             else if (mode === 'route') document.getElementById('btn-route').classList.add('active');
             else if (mode === 'all') document.getElementById('btn-all').classList.add('active');
+            else if (mode === 'elevation') document.getElementById('btn-elevation').classList.add('active');
         }
 
        
@@ -1041,6 +1058,21 @@
             endPoint = null;
         };
         
+        document.getElementById('btn-elevation').onclick = function() {
+            setActiveButton('elevation');
+            setInfo('高程分析图');
+            routeMode = false;
+            clearRouteTemp();
+            if (currentInfoWindow) currentInfoWindow.close();
+
+            if (heatmap) heatmap.hide();
+            if (window.cluster) window.cluster.setData([]);
+            polygons.forEach(p => p.hide());
+            markers.forEach(m => m.hide());
+            if (driving) driving.clear();
+
+            if (elevationLayer) elevationLayer.show();
+        };
     </script>
 </body>
 </html>
