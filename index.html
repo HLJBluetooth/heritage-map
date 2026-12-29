@@ -274,6 +274,7 @@
         <button id="btn-cluster">点聚合</button>
         <button id="btn-elevation">高程分析</button>
         <button id="btn-river">汇水分析</button>
+        <button id="btn-viewshed">视域分析</button>
         <button id="btn-all">全部</button>
     </div>
    
@@ -333,11 +334,23 @@
             ),
             zooms: [10, 18],
             opacity: 0.75,
-            zIndex: 120
+            zIndex: 100
         });
         elevationLayer.hide();             
         map.add(elevationLayer);
 
+        let viewshedLayer = new AMap.ImageLayer({
+            url: 'viewshed.jpg',          
+            bounds: new AMap.Bounds(
+                wgs84_to_gcj02(119.3052031,41.2252864),
+                wgs84_to_gcj02(119.6550109, 41.4141538)
+            ),
+            zooms: [10, 18],
+            opacity: 0.75,
+            zIndex: 100
+        });
+        viewshedLayer.hide();             
+        map.add(viewshedLayer);       
 
 
 
@@ -395,6 +408,7 @@
         function setActiveButton(mode) {
             if (window.riverLines)window.riverLines.forEach(p => p.hide()); 
             if (elevationLayer) elevationLayer.hide();
+            if (viewshedLayer) viewshedLayer.hide();
             document.querySelectorAll('#control-panel button').forEach(btn => {          
                 btn.classList.remove('active');
             });
@@ -407,6 +421,7 @@
             else if (mode === 'all') document.getElementById('btn-all').classList.add('active');
             else if (mode === 'elevation') document.getElementById('btn-elevation').classList.add('active');
             else if (mode === 'river') document.getElementById('btn-river').classList.add('active');
+            else if (mode === 'viewshed') document.getElementById('btn-viewshed').classList.add('active');
         }
 
        
@@ -893,7 +908,7 @@
                             strokeOpacity: 0.9,
                             lineJoin: 'round',
                             lineCap: 'round',
-                            zIndex: 110                           
+                            zIndex: 200                        
                         });
                         polyline.setMap(map);
                         polyline.hide();
@@ -902,26 +917,6 @@
                 });
             })
             .catch(err => console.error('加载汇水分析失败:',err));
-            //     riverLayer = new AMap.GeoJSON({
-            //         geoJSON: geojson,
-            //         getPolyline: function(feature, lnglats) {
-            //             const level = feature.properties.grid_code;
-            //             return new AMap.Polyline({
-            //                 path: lnglats,
-            //                 strokeWeight: widthMap[level] || 1.5,
-            //                 strokeColor: colorMap[level] || '#6BB3FF',
-            //                 strokeOpacity: 0.9,
-            //                 lineJoin: 'round',
-            //                 lineCap: 'round',
-            //                 zIndex: 110
-            //             });
-            //         }
-            //     });
-
-            //     riverLayer.setMap(map);
-            //     riverLayer.hide(); // 默认隐藏，切到对应模式再显示
-            // })
-            // .catch(err => console.error('加载汇水数据失败：', err));
         
         AMap.plugin(['AMap.Driving'], function() {
             driving = new AMap.Driving({
@@ -1116,7 +1111,22 @@
         
         document.getElementById('btn-elevation').onclick = function() {
             setActiveButton('elevation');
-            setInfo('高程分析图');
+            setInfo('高程分析');
+            routeMode = false;
+            clearRouteTemp();
+            if (currentInfoWindow) currentInfoWindow.close();
+
+            if (heatmap) heatmap.hide();
+            if (window.cluster) window.cluster.setData([]);
+            polygons.forEach(p => p.hide());
+            markers.forEach(m => m.show());
+            if (driving) driving.clear();
+            if (elevationLayer) elevationLayer.show();
+        };
+
+        document.getElementById('btn-viewshed').onclick = function() {
+            setActiveButton('viewshed');
+            setInfo('视域分析');
             routeMode = false;
             clearRouteTemp();
             if (currentInfoWindow) currentInfoWindow.close();
@@ -1127,12 +1137,12 @@
             markers.forEach(m => m.show());
             if (driving) driving.clear();
 
-            if (elevationLayer) elevationLayer.show();
+            if (viewshedLayer)viewshedLayer.show();
         };
 
         document.getElementById('btn-river').onclick = function() {
             setActiveButton('river');
-            setInfo('汇水等级');
+            setInfo('汇水分析');
             routeMode = false;
             clearRouteTemp();
             if (currentInfoWindow) currentInfoWindow.close();
@@ -1148,6 +1158,7 @@
             } else {
                 alert('汇水数据还在加载，请稍后再试');
             }
+            if (elevationLayer) elevationLayer.show();
         };      
     </script>
 </body>
