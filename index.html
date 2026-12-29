@@ -872,31 +872,55 @@
             .catch(err => console.error('加载数据失败：', err)); 
 
         fetch('river.geojson')
-            .then(res => res.json())
-            .then(geojson => {
-                const widthMap = { 1: 0.5, 2: 0.8, 3: 1, 4: 1.5, 5:2 };
-                const colorMap = { 1: '#1E5BFF', 2: '#3E8EFF', 3: '#6BB3FF', 4: '#9CCBFF', 5:'7CAFCC' };
-
-                riverLayer = new AMap.GeoJSON({
-                    geoJSON: geojson,
-                    getPolyline: function(feature, lnglats) {
-                        const level = feature.properties.grid_code;
-                        return new AMap.Polyline({
-                            path: lnglats,
-                            strokeWeight: widthMap[level] || 1.5,
-                            strokeColor: colorMap[level] || '#6BB3FF',
-                            strokeOpacity: 0.9,
-                            lineJoin: 'round',
-                            lineCap: 'round',
-                            zIndex: 110
+                .then(res => res.json())
+                .then(geojson => {
+                    try {
+                        console.log('geojson 已解析:', geojson);
+                        window.riverLayer = new AMap.GeoJSON({
+                            geoJSON: geojson,
+                            getPolyline: function(feature, lnglats) {
+                                const level = feature.properties.grid_code;
+                                return new AMap.Polyline({
+                                    path: lnglats,
+                                    strokeWeight: ({1:0.5, 2:0.8, 3:1, 4:1.5, 5:2})[level] || 1.5,
+                                    strokeColor: ({1:'#1E5BFF', 2:'#3E8EFF', 3:'#6BB3FF', 4:'#9CCBFF', 5:'7CAFCC' })[level] || '#1E5BFF',
+                                    strokeOpacity: 0.9
+                                });
+                            }
                         });
+                        window.riverLayer.setMap(map);
+                        window.riverLayer.hide();
+                        console.log('riverLayer 创建成功');
+                    } catch (e) {
+                        console.error('创建汇水图层失败:', e);
                     }
-                });
+                })
+                .catch(err => console.error('fetch 失败:', err));
+            // .then(res => res.json())
+            // .then(geojson => {
+            //     const widthMap = { 1: 0.5, 2: 0.8, 3: 1, 4: 1.5, 5:2 };
+            //     const colorMap = { 1: '#1E5BFF', 2: '#3E8EFF', 3: '#6BB3FF', 4: '#9CCBFF', 5:'7CAFCC' };
 
-                riverLayer.setMap(map);
-                riverLayer.hide(); // 默认隐藏，切到对应模式再显示
-            })
-            .catch(err => console.error('加载汇水数据失败：', err));
+            //     riverLayer = new AMap.GeoJSON({
+            //         geoJSON: geojson,
+            //         getPolyline: function(feature, lnglats) {
+            //             const level = feature.properties.grid_code;
+            //             return new AMap.Polyline({
+            //                 path: lnglats,
+            //                 strokeWeight: widthMap[level] || 1.5,
+            //                 strokeColor: colorMap[level] || '#6BB3FF',
+            //                 strokeOpacity: 0.9,
+            //                 lineJoin: 'round',
+            //                 lineCap: 'round',
+            //                 zIndex: 110
+            //             });
+            //         }
+            //     });
+
+            //     riverLayer.setMap(map);
+            //     riverLayer.hide(); // 默认隐藏，切到对应模式再显示
+            // })
+            // .catch(err => console.error('加载汇水数据失败：', err));
         
         AMap.plugin(['AMap.Driving'], function() {
             driving = new AMap.Driving({
