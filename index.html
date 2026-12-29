@@ -406,7 +406,7 @@
             else if (mode === 'route') document.getElementById('btn-route').classList.add('active');
             else if (mode === 'all') document.getElementById('btn-all').classList.add('active');
             else if (mode === 'elevation') document.getElementById('btn-elevation').classList.add('active');
-            else if (mode === 'river') document.getElementById('btn-elevation').classList.add('active');
+            else if (mode === 'river') document.getElementById('btn-river').classList.add('active');
         }
 
        
@@ -875,10 +875,10 @@
             .then(res => res.json())
             .then(geojson => {
                 window.riverLines = [];
-                const widthMap = { 1: 0.5, 2: 0.8, 3: 1, 4: 1.5, 5:2 };
+                const widthMap = { 1: 1, 2:2, 3:3, 4:4, 5:5};
                 const colorMap = { 1: '#1E5BFF', 2: '#3E8EFF', 3: '#6BB3FF', 4: '#9CCBFF', 5:'7CAFCC' };
                 geojson.features.forEach(feature =>{
-                    const level = feature.properties.grid_code; // 属性字段名按实际改
+                    const level = feature.properties.grid_code;
                     const weight = widthMap[level] || 1.5;
                     const color = colorMap[level] || '#6BB3FF';
                     const geom = feature.geometry;  
